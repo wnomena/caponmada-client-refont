@@ -4,13 +4,14 @@
             <div class="col-12 div-for-look-for-input-at-end d-flex justify-content-end p-2">
                 <input type="text" placeholder="key words" class="col-3 search m-1">
             </div>
-            <div v-for="element in Childs" :key="element.id" class="col-11 list-of-child-seach-with-query-url-or-input-search m-auto" data-bs-toggle="collapse" href="#description-and-images" role="button" aria-expanded="false" aria-controls="description-and-images">
+            <div v-for="element in Childs" :key="element.id" class="col-11 list-of-child-seach-with-query-url-or-input-search m-auto" data-bs-toggle="collapse" :href="'#description-and-images' + element.id" role="button" aria-expanded="false" aria-controls="description-and-images">
                 <h2 class="h2-container-for-circuit-name text-center fw-bold">{{ element.name }}</h2>
                 <h3 class="h3-containing-period-of-travel-in-month text-center fw-bold">{{ element.period }}</h3>
-                <h4 class="h4-container-for-sejours-delay-in-number-of-day-and-night">{{ element.sejour_delay.split(" - ")[0] + " Days and " + element.sejour_delay.split(" - ")[1] + " Nights"}}</h4>
+                <h4 class="h4-container-for-sejours-delay-in-number-of-day-and-night text-center fw-bold">{{ element.sejour_delay.split(" ")[0] + " Days and " + element.sejour_delay.split(" ")[1] + " Nights"}}</h4>
                 <h5 class="h2-container-for-circuit-price text-center fw-bold"> {{ element.price }} Euro </h5>
+
+                <div :id="'description-and-images' + element.id" class="col-11 container-to-simplify-collapse-bootstrap collapse m-auto">
                 <p style="padding-bottom: 10px;" class="col-11 m-auto text-center">{{ element.description }}</p>
-                <div :id="'description-and-images' + element.id" class="col-11 container-to-simplify-collapse-bootstrap collapse">
                     <div style="cursor:not-allowed;" class="col-6 m-auto d-flex container-for-presentation-image-and-carte-image flex-nowrap gap-1">
                         <img :src="element.presentation_image" alt="" class="two-images-from-server-to-represent-the-cirtcuit-and-travel col-6 border rounded">
                         <img :src="element.carte" alt="" class="two-images-from-server-to-represent-the-cirtcuit-and-travel col-6 border rounded">
@@ -80,6 +81,9 @@ onMounted(() => {
 <style scoped>
     @import url('https://fonts.googleapis.com/css2?family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Indie+Flower&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Island+Moments&family=Itim&family=Karma:wght@300;400;500;600;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
     @import url('https://fonts.googleapis.com/css2?family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Indie+Flower&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Island+Moments&family=Itim&family=Karma:wght@300;400;500;600;700&display=swap');
+    .row::-webkit-scrollbar {
+        display: none;
+    }
     .row .container-to-contain-all-include-list-of-child-and-collase-contact-div-bootstrap .div-for-look-for-input-at-end input {
         border: none;
         border-bottom: 2px solid black;
