@@ -14,6 +14,8 @@ const router = createRouter({
     history : createWebHistory(),
     routes : routes
 })
+
 app.use(router)
+
 app.mount('#app')
 //Developped by nomena walker

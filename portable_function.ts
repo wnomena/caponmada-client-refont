@@ -2,6 +2,7 @@ import axios, { AxiosError } from "axios"
 import { link } from "./src/link_for_server"
 import type { Contact_Post_Response, Parent } from "./models"
 import { useRouter } from "vue-router"
+import { useImage } from "@vueuse/core"
 export function scroll_into_view(element_in_type_query_selector:HTMLElement,count:number) {
     const element_to_view = element_in_type_query_selector?.querySelectorAll(".container-0-for-one-of-these-images")[count]
     element_to_view?.scrollIntoView({
@@ -58,4 +59,8 @@ export async function Send_Contact(e:Event,callback:Function) {
       "color" : "#dc3545"
     })
   })
+}
+export function LoadImage(imageLink:string):boolean {
+  const result = useImage({src : imageLink}).isLoading
+  return result.value
 }

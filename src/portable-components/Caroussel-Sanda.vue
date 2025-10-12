@@ -2,10 +2,10 @@
     <section class="row">
         <div class="col-12 splide-container-for-these-three-images">
             <div class="col-lg-6 col-md-8 col-12 m-auto slide-container-for-scroll-smooth">
-                <div ref="container-to-scroll" class="col-12 container-for-below-div-to-scroll">
+                <div v-if="loading" ref="container-to-scroll" class="col-12 container-for-below-div-to-scroll">
                     <div class="col-12 container-for-indexing-data-for-scroll">
                         <div class="col-12 container-0-for-one-of-these-images">
-                            <img loading="eager" src="../assets/compressed/manambolo.png" alt="" class="col-lg-8 col-11 container-for-first-images">
+                            <img src="../assets/compressed/manambolo.png" alt="" class="col-lg-8 col-11 container-for-first-images"/>
                         </div>
                         <div class="col-12 container-for-name-some-text">
                             <div class="col-11 m-auto container-h-and-span-for-sanda rounded">
@@ -16,7 +16,7 @@
                     </div>
                     <div class="col-12 container-for-indexing-data-for-scroll">
                         <div class="col-12 container-0-for-one-of-these-images">
-                            <img loading="eager" src="../assets/compressed/andasibe.png" alt="" class="col-lg-8 col-11 container-for-first-images">
+                            <img src="../assets/compressed/andasibe.png" alt="" class="col-lg-8 col-11 container-for-first-images"/>
                         </div>
                         <div class="col-12 container-for-name-some-text">
                             <div class="col-11 m-auto container-h-and-span-for-sanda rounded">
@@ -27,7 +27,7 @@
                     </div>
                     <div class="col-12 container-for-indexing-data-for-scroll">
                         <div class="col-12 container-0-for-one-of-these-images">
-                            <img loading="eager" src="../assets/compressed/lavanonoo.png" alt="" class="col-lg-8 col-11 container-for-first-images">
+                            <img src="../assets/compressed/lavanonoo.png" alt="" class="col-lg-8 col-11 container-for-first-images"/>
                         </div>
                         <div class="col-12 container-for-name-some-text">
                             <div class="col-11 m-auto container-h-and-span-for-sanda rounded">
@@ -47,11 +47,13 @@
 </template>
 
 <script lang="ts" setup>
-import { useTemplateRef, ref } from 'vue';
-import {scroll_into_view} from "../../portable_function"
+import { useTemplateRef, ref, type Ref, onMounted } from 'vue';
+import {LoadImage, scroll_into_view} from "../../portable_function"
 // Removed dynamic import for image, as images are referenced directly in the template.
 const tempalte_ref = useTemplateRef("container-to-scroll")
 const count_for_scroll = ref(1)
+const ImageListstring:string[] = ["../assets/compressed/manambolo.png","../assets/tcompressed/andasibe.png","../assets/compressed/lavanonoo.png"]
+const loading:Ref<boolean> = ref(false)
 function countplus() {
     count_for_scroll.value += 1 
     scroll_into_view(tempalte_ref.value as HTMLElement,count_for_scroll.value)
@@ -61,6 +63,17 @@ function countmoin() {
     scroll_into_view(tempalte_ref.value as HTMLElement,count_for_scroll.value)
     
 }
+function Assignate_Value(new_value:boolean) {
+    console.log(new_value)
+    loading.value = new_value
+}
+onMounted(() => {
+    Promise.all([LoadImage(ImageListstring[0] as string),LoadImage(ImageListstring[1] as string),LoadImage(ImageListstring[2] as string)]).then((values) => {
+       setTimeout(() => {
+            Assignate_Value(values.reduce((value1,value2) => value1 && value2))
+       }, 1000);
+    })
+})
 </script>
 
 <style scoped>

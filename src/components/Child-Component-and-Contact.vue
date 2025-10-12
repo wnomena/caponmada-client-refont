@@ -1,6 +1,6 @@
 <template>
     <section class="row">
-        <div ref="container" class="col-12 container-to-contain-all-include-list-of-child-and-collase-contact-div-bootstrap">
+        <div v-if="loading" ref="container" class="col-12 container-to-contain-all-include-list-of-child-and-collase-contact-div-bootstrap">
             <div class="col-12 div-for-look-for-input-at-end d-flex justify-content-end p-2">
                 <input type="text" placeholder="key words" class="col-3 search m-1">
             </div>
@@ -13,8 +13,8 @@
                 <div :id="'description-and-images' + element.id" class="col-11 container-to-simplify-collapse-bootstrap collapse m-auto">
                 <p style="padding-bottom: 10px;" class="col-11 m-auto text-center">{{ element.description }}</p>
                     <div style="cursor:not-allowed;" class="col-6 m-auto d-flex container-for-presentation-image-and-carte-image flex-nowrap gap-1">
-                        <img :src="element.presentation_image" alt="" class="two-images-from-server-to-represent-the-cirtcuit-and-travel col-6 border rounded">
-                        <img :src="element.carte" alt="" class="two-images-from-server-to-represent-the-cirtcuit-and-travel col-6 border rounded">
+                                <img :src="element.presentation_image" class="two-images-from-server-to-represent-the-cirtcuit-and-travel col-6 border rounded">
+                                <img :src="element.carte" class="two-images-from-server-to-represent-the-cirtcuit-and-travel col-6 border rounded"/>
                     </div>
                     <div class="col-6 container-for-to-contain-contact-button-and-all-informations-to-contact-us m-auto">
                             <div class="col-lg-4 col-md-6 col-9 div-like-btn-bihavior-to-display-form-and-contact-us fw-bold m-auto text-center rounded" v-on:click="push_navigation(contact)">Contact Us</div>
@@ -45,17 +45,21 @@
                     </form>
             </div>
         </div>
+        <div class="col-12 div-for-loading-page-during-fetch-element-and-preloading-images d-flex">
+            <img src="../assets/loading/loading.gif" alt="" class="col-lg-6 col-md-8 col-10 m-auto">
+        </div>
     </section>
 </template>
 
 <script lang="ts" setup>
 import { useTemplateRef, ref,type Ref, onMounted } from 'vue';
-import { Get_child, push_navigation, Send_Contact } from '../../portable_function';
+import { Get_child, LoadImage, push_navigation, Send_Contact } from '../../portable_function';
 import { useRoute } from 'vue-router';
 import { Child, Contact_Post_Response } from '../../models';
 const route = useRoute()
 const contact = useTemplateRef("container").value as HTMLElement
 const For_request_response_as_ref:Ref<Contact_Post_Response> = ref({message: "", code : -1,color : ""})
+const loading = ref(false)
 const Form = async (e:Event) => {
     e.preventDefault()
     await Send_Contact(e,(element:Contact_Post_Response) => {
@@ -69,13 +73,23 @@ const Form = async (e:Event) => {
 }
 const id:string = route.params["id"] as string
 const Childs:Ref<Child[]> = ref([])
-
-
+function Assignate_Value(new_value:boolean) {
+    console.log(new_value)
+    loading.value = new_value
+}
 onMounted(() => {
-   Get_child(id,function (e:Child[]) {
+    Get_child(id,function (e:Child[]) {
     Childs.value = [...e]
-}) 
 })
+    Promise.all([...Childs.value.map((element) =>  LoadImage(element.carte)),...Childs.value.map((element) =>  LoadImage(element.presentation_image))]).then((values) => {
+       setTimeout(() => {
+            Assignate_Value(values.reduce((value1,value2) => value1 && value2))
+       }, 1000);
+    })
+})
+
+
+
 //Mettre en place les resultats du formulaire de contact sur le vue
 </script>
 <style scoped>

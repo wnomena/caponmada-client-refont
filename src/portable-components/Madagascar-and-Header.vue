@@ -2,7 +2,7 @@
     <section class="row">
         <div class="col-12 header-and-madagascar-presentation d-flex justify-content-center">
             <div class="col-8 container-as-an-header">
-                <p class=" title-container fs-2">Caponmada</p>
+                <p class=" title-container fs-lg-2 fs-md-2 fs-4">Caponmada</p>
                 <div class="col-4 container-for-some-menu d-flex justify-content-end">
                     <div class="col-6 container-blocked-for-one-menu p-2">
                         <a href="https://client.caponmada.com/login" target="_blank" class="col-12 text-center fw-bold text-decoration-none text-dark"><i class="bi bi-person-circle"></i> <span class="d-lg-inline d-md-inline d-none"> Log In</span></a>

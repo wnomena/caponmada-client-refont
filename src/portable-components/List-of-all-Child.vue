@@ -8,7 +8,12 @@
             <div class="col-12 contain-all-parent-circuits-with-loop-for gap-2 d-flex justify-content-center flex-wrap">
                 <div v-for="element in parent" :key="element.id" v-on:click="Router(element.id)" class="col-8 container-for-each-parent-road m-2 p-2 rounded d-flex justify-content-between">
                     <div style="height: 100%;" class="col-3 p-2 one-by-one-element-to-display-parent">
-                        <img style="height: 98%;" class="col-12 rounded" :src="element.presentation_image" alt="">
+                        <transition  
+                            enter-active-class="animated fadeIn"
+                            leave-active-class="animated fadeOut"
+                            mode="out-in">
+                            <img style="height: 98%;" class="col-12 rounded" :src="element.presentation_image" alt=""/>
+                        </transition>
                     </div>
                     <div class="some-information col-7">  
                         <h4 class="circuit-name-in-title-format">{{ element.name }}</h4>
@@ -23,20 +28,33 @@
 
 <script lang="ts" setup>
     import { onMounted, ref, type Ref } from "vue"
-    import { Get_parent } from "../../portable_function"
+    import { Get_parent, LoadImage } from "../../portable_function"
 import {Parent} from "../../models"
 import { useRouter } from "vue-router"
     const navigate = useRouter()
     const parent:Ref<Parent[]> = ref([])
+    const loading = ref(false)
     function Router(int:number) {
         navigate.push(`/child/${int}`)
     }
-    onMounted(() => {
+
+function Assignate_Value(new_value:boolean) {
+    console.log(new_value)
+    loading.value = new_value
+}
+onMounted(() => {
         Get_parent(function (element:Parent[]) {
             console.log(element)
             parent.value = [...element]
         })
+
+    Promise.all([...parent.value.map((Image1) => LoadImage(Image1.presentation_image as string))]).then((values) => {
+       setTimeout(() => {
+            Assignate_Value(values.reduce((value1,value2) => value1 && value2))
+       }, 1000);
     })
+})
+    
 </script>
 
 <style scoped>
