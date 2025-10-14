@@ -1,7 +1,7 @@
 <template>
     <section class="row">
         <div class="col-12 header-and-madagascar-presentation d-flex justify-content-center">
-            <div class="col-8 container-as-an-header">
+            <div class="col-lg-8 col-md-10 col-11 container-as-an-header">
                 <p class=" title-container fs-lg-2 fs-md-2 fs-4">Caponmada</p>
                 <div class="col-4 container-for-some-menu d-flex justify-content-end">
                     <div class="col-6 container-blocked-for-one-menu p-2">
