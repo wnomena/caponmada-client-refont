@@ -84,7 +84,7 @@ onMounted(() => {
     Promise.all([...Childs.value.map((element) =>  LoadImage(element.carte)),...Childs.value.map((element) =>  LoadImage(element.presentation_image))]).then((values) => {
        setTimeout(() => {
             Assignate_Value(values.reduce((value1,value2) => value1 && value2))
-       }, 1000);
+       }, 5000);
     })
 })
 

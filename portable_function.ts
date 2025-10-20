@@ -60,7 +60,7 @@ export async function Send_Contact(e:Event,callback:Function) {
     })
   })
 }
-export function LoadImage(imageLink:string):boolean {
+export  function LoadImage(imageLink:string):boolean {
   const result = useImage({src : imageLink}).isLoading
   return result.value
 }

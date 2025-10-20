@@ -35,7 +35,6 @@
                     </transition>
                 </div>
             </div>
-            <RouterLink class="text-decoration-none fw-bold" to="/child/0">See More</RouterLink>
         </div>
     </section>
 </template>
@@ -58,7 +57,7 @@ onMounted(() => {
     Promise.all([LoadImage(Image1[0] as string),LoadImage(Image1[1] as string),LoadImage(Image1[2] as string),LoadImage(Image1[3] as string)]).then((values) => {
        setTimeout(() => {
             Assignate_Value(values.reduce((value1,value2) => value1 && value2))
-       }, 1000);
+       }, 5000);
     })
 })
 </script>

@@ -71,7 +71,7 @@ onMounted(() => {
     Promise.all([LoadImage(ImageListstring[0] as string),LoadImage(ImageListstring[1] as string),LoadImage(ImageListstring[2] as string)]).then((values) => {
        setTimeout(() => {
             Assignate_Value(values.reduce((value1,value2) => value1 && value2))
-       }, 1000);
+       }, 5000);
     })
 })
 </script>

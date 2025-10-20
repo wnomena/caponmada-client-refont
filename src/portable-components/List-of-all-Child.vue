@@ -2,7 +2,7 @@
     <section class="row">
         <div class="col-12 container-for-all-child">
             <p class="title-with-one-specifical-font col-12 text-center fs-4">You can already choose from these routes then contact us</p>
-            <div class="col-12 container-for-search-input d-flex justify-content-end" >
+            <div class="col-11 m-auto container-for-search-input d-flex justify-content-end" >
                 <input placeholder="Look for" class="look-for-specifical-element-among-child-list col-3" type="text">
             </div>
             <div class="col-12 contain-all-parent-circuits-with-loop-for gap-2 d-flex justify-content-center flex-wrap">
@@ -21,6 +21,9 @@
                         <p class="d-none d-lg-block d-md-block">{{ element.description }}.</p>
                     </div>
                 </div>
+            </div>
+            <div class="col-10 m-auto d-flex justify-content-end">
+                <RouterLink class="text-decoration-none fw-bold" to="/child/0">See More</RouterLink>
             </div>
         </div>
     </section>
@@ -51,7 +54,7 @@ onMounted(() => {
     Promise.all([...parent.value.map((Image1) => LoadImage(Image1.presentation_image as string))]).then((values) => {
        setTimeout(() => {
             Assignate_Value(values.reduce((value1,value2) => value1 && value2))
-       }, 1000);
+       }, 5000);
     })
 })
     
